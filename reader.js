@@ -15,3 +15,30 @@
   document.querySelector('#reader-theme')?.addEventListener('click',()=>{light=!light;render()});
   render();
 })();
+
+/* Read the official episode URL from the centrally maintained story catalog. */
+(() => {
+  const section = document.querySelector('.reader-heading');
+  if (!section) return;
+  const title = section.querySelector('.reader-title')?.textContent;
+  const metadata = section.querySelector('.reader-meta');
+  if (!metadata || !title) return;
+  const catalogUrl = new URL('catalog.json', document.baseURI);
+  fetch(catalogUrl).then(response => {
+    if (!response.ok) throw new Error('Episode catalog unavailable');
+    return response.json();
+  }).then(stories => {
+    const story = stories.find(entry => entry.title === title);
+    if (!story?.episode) return;
+    const url = new URL(story.episode);
+    if (url.protocol !== 'https:' || url.hostname !== 'www.spreaker.com' || !url.pathname.startsWith('/episode/')) return;
+    const existing = section.querySelector('a[href*="spreaker.com/episode/"]');
+    const link = existing || document.createElement('a');
+    link.className = 'button secondary';
+    link.href = url.href;
+    link.textContent = 'Listen on Spreaker';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    if (!existing) metadata.insertAdjacentElement('afterend', link);
+  }).catch(() => { /* Keep the transcript readable if the catalog is unavailable. */ });
+})();

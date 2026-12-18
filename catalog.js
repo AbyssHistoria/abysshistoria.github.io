@@ -33,7 +33,7 @@ function makeCard(story) {
     const read = make('a','button','Read transcript'); read.href = safeLink(story.transcript); actions.append(read);
   }
   if (story.episode && safeLink(story.episode)) {
-    const listen = make('a','text-link','Listen to episode'); listen.href = safeLink(story.episode); actions.append(listen);
+    const listen = make('a','text-link','Listen on Spreaker'); listen.href = safeLink(story.episode); actions.append(listen);
   }
   body.append(actions); card.append(body); return card;
 }
