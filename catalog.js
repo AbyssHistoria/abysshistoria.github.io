@@ -24,7 +24,7 @@ function makeCard(story) {
     const image = make('img'); image.src = safeLink(story.cover); image.alt = ''; image.loading = 'lazy'; image.referrerPolicy = 'no-referrer'; image.addEventListener('error', () => { if (!image.src.endsWith('/assets/logo.webp')) image.src = 'assets/logo.webp'; }, {once:true}); card.append(image);
   }
   const body = make('div','card-body');
-  body.append(make('div','story-meta',[story.series,story.duration ? 'Audio: ' + story.duration : story.readingTime].filter(Boolean).join(' · ')));
+  body.append(make('div','story-meta',[story.series,story.readingTime ? 'Estimated read time: ' + story.readingTime : ''].filter(Boolean).join(' · ')));
   body.append(make('h3',null,story.title));
   if (story.published) { const date = make('p', 'story-date'); const time = make('time', null, new Date(story.published + 'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})); time.dateTime = story.published; date.append(time); if (story.explicit) date.append(make('span','explicit-label','Explicit')); body.append(date); }
   if (story.description) body.append(make('p',null,story.description));
