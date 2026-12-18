@@ -21,15 +21,16 @@ function safeLink(value) {
 function makeCard(story) {
   const card = make('article','story-card');
   if (story.cover && safeLink(story.cover)) {
-    const image = make('img'); image.src = safeLink(story.cover); image.alt = ''; image.loading = 'lazy'; card.append(image);
+    const image = make('img'); image.src = safeLink(story.cover); image.alt = ''; image.loading = 'lazy'; image.referrerPolicy = 'no-referrer'; image.addEventListener('error', () => { if (!image.src.endsWith('/assets/logo.webp')) image.src = 'assets/logo.webp'; }, {once:true}); card.append(image);
   }
   const body = make('div','card-body');
-  body.append(make('div','story-meta',[story.series,story.readingTime].filter(Boolean).join(' · ')));
+  body.append(make('div','story-meta',[story.series,story.duration ? 'Audio: ' + story.duration : story.readingTime].filter(Boolean).join(' · ')));
   body.append(make('h3',null,story.title));
+  if (story.published) { const date = make('p', 'story-date'); const time = make('time', null, new Date(story.published + 'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})); time.dateTime = story.published; date.append(time); if (story.explicit) date.append(make('span','explicit-label','Explicit')); body.append(date); }
   if (story.description) body.append(make('p',null,story.description));
   const actions = make('div','card-actions');
   if (story.transcript && safeLink(story.transcript)) {
-    const read = make('a','button','Read story'); read.href = safeLink(story.transcript); actions.append(read);
+    const read = make('a','button','Read transcript'); read.href = safeLink(story.transcript); actions.append(read);
   }
   if (story.episode && safeLink(story.episode)) {
     const listen = make('a','text-link','Listen to episode'); listen.href = safeLink(story.episode); actions.append(listen);
