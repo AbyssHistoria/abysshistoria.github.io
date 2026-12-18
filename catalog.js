@@ -2,6 +2,7 @@
 const catalog = document.querySelector('#catalog');
 const search = document.querySelector('#search');
 const series = document.querySelector('#series');
+const sort = document.querySelector('#sort');
 const empty = document.querySelector('#empty');
 const count = document.querySelector('#result-count');
 let stories = [];
@@ -40,13 +41,19 @@ function makeCard(story) {
 function render() {
   const query = normalize(search.value).trim();
   const matches = stories.filter(s => (!series.value || s.series === series.value) && normalize([s.title,s.series,s.description].join(' ')).includes(query));
+  // The catalog follows Spreaker's newest-first order within each publication day.
+  matches.sort((a, b) => {
+    if (!a.published || !b.published) return Number(!a.published) - Number(!b.published);
+    const chronological = a.published.localeCompare(b.published) || stories.indexOf(b) - stories.indexOf(a);
+    return sort?.value === 'oldest' ? chronological : -chronological;
+  });
   catalog.replaceChildren(...matches.map(makeCard));
   count.textContent = matches.length === 1 ? '1 story' : matches.length + ' stories';
   empty.hidden = matches.length > 0;
   document.querySelector('#empty-title').textContent = stories.length ? 'No matching stories.' : 'The first stories are on their way.';
   document.querySelector('#empty-description').textContent = stories.length ? 'Try another search or choose a different series.' : "We're preparing the written editions of our episodes. Check back soon to explore the archive.";
 }
-search.addEventListener('input',render); series.addEventListener('change',render);
+search.addEventListener('input',render); series.addEventListener('change',render); sort?.addEventListener('change',render);
 fetch('stories/catalog.json').then(response => {
   if (!response.ok) throw new Error('Could not load catalog');
   return response.json();
@@ -61,5 +68,5 @@ fetch('stories/catalog.json').then(response => {
   count.textContent = 'Library temporarily unavailable';
   document.querySelector('#empty-title').textContent = 'The library could not be loaded.';
   document.querySelector('#empty-description').textContent = 'Please refresh the page to try again.';
-  search.disabled = true; series.disabled = true;
+  search.disabled = true; series.disabled = true; if (sort) sort.disabled = true;
 });
