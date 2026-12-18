@@ -8,6 +8,16 @@
   <title>Abyss Historia | Story Library</title>
   <link rel="icon" href="assets/logo.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .about-listen{margin:24px 0}
+    .about-listen h3{font-size:21px;margin:0 0 12px}
+    .platform-links{display:flex;flex-wrap:wrap;gap:8px}
+    .platform-links .primary-platform{background:var(--gold-light);color:#111;border-color:var(--gold-light);font-weight:600}
+    .platform-links .primary-platform:hover{background:#fff0d3;color:#111}
+    .legacy-channel{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+    .legacy-channel p{margin:0 0 12px}
+    @media(max-width:600px){.platform-links .button{white-space:normal}}
+  </style>
   <script defer src="catalog.js"></script>
 </head>
 <body>
@@ -46,7 +56,24 @@
       </section>
       <section id="about" class="about" aria-labelledby="about-title">
         <div class="about-mark"><img src="assets/logo.webp" alt="" width="148" height="148" loading="lazy"></div>
-        <div><h2 id="about-title">Made to be read, too.</h2><p>Abyss Historia is a home for original science fiction stories. This library makes the written stories and podcast transcripts available to readers, including deaf and hard-of-hearing fans.</p><a class="text-link" href="mailto:abysshistoria@gmail.com">Contact Abyss Historia <span aria-hidden="true">↗</span></a></div>
+        <div><h2 id="about-title">Made to be read, too.</h2><p>Abyss Historia is a home for original science fiction stories. This library makes the written stories and podcast transcripts available to readers, including deaf and hard-of-hearing fans.</p><div class="about-listen" aria-labelledby="listen-title">
+          <h3 id="listen-title">Listen to the podcast</h3>
+          <div class="platform-links">
+            <a class="button secondary primary-platform" href="https://www.spreaker.com/podcast/abyss-historia-sci-fi-stories--7691306" target="_blank" rel="noopener noreferrer">Spreaker <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://open.spotify.com/show/2hWr8lc5AInTROG0dYc7me" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://podcasts.apple.com/us/podcast/id6846467738" target="_blank" rel="noopener noreferrer">Apple Podcasts <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://iheart.com/podcast/352073133" target="_blank" rel="noopener noreferrer">iHeartRadio <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://music.amazon.com/podcasts/1e271ac9-80ec-45f6-bca2-94797825629a" target="_blank" rel="noopener noreferrer">Amazon Music <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://podcastaddict.com/podcast/abyss-historia-sci-fi-stories/7439239" target="_blank" rel="noopener noreferrer">Podcast Addict <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://www.podchaser.com/podcasts/abyss-historia-sci-fi-stories-6707471" target="_blank" rel="noopener noreferrer">Podchaser <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="legacy-channel">
+            <h3>Legacy channel</h3>
+            <p>Find selected stories on YouTube. We share highlights roughly every two weeks, while the full podcast remains available on podcast platforms.</p>
+            <a class="button secondary" href="https://www.youtube.com/@AbbyssHistoria" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="text-link" href="mailto:abysshistoria@gmail.com">Contact Abyss Historia <span aria-hidden="true">↗</span></a></div>
       </section>
     </div>
   </main>
