@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/logo.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
   <style>
+    @media(min-width:721px){.catalog-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,240px) minmax(0,210px)}}
+    @media(min-width:721px) and (max-width:950px){.catalog-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .about-listen{margin:24px 0}
     .about-listen h3{font-size:21px;margin:0 0 12px}
     .platform-links{display:flex;flex-wrap:wrap;gap:8px}
@@ -18,7 +20,7 @@
     .legacy-channel p{margin:0 0 12px}
     @media(max-width:600px){.platform-links .button{white-space:normal}}
   </style>
-  <script defer src="catalog.js"></script>
+  <script defer src="catalog.js?v=published-sort"></script>
 </head>
 <body>
   <a class="skip" href="#library">Skip to story library</a>
@@ -44,6 +46,7 @@
         <div class="catalog-toolbar">
           <label class="search-wrap"><span class="sr-only">Search stories</span><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Search stories..." autocomplete="off"></label>
           <label class="select-wrap"><span class="sr-only">Filter by series</span><select id="series"><option value="">All series</option></select></label>
+          <label class="select-wrap"><span class="sr-only">Sort by publication date</span><select id="sort"><option value="newest">Date: newest first</option><option value="oldest">Date: oldest first</option></select></label>
         </div>
         <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
         <div id="catalog" class="story-grid"></div>
