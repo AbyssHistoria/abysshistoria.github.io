@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // Public Umami website ID only. Leave empty to disable collection.
-  const websiteId = '';
+  const websiteId = '744f7035-fa95-409e-a925-a0078757451c';
   if (!websiteId || location.hostname !== 'abysshistoria.github.io' ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
