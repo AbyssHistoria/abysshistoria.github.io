@@ -99,7 +99,7 @@
 
       const discussionLink = document.createElement('a');
       discussionLink.className = 'button discussion-link';
-      discussionLink.href = url.href;
+      discussionLink.href = `${url.href}#comments`;
       discussionLink.textContent = 'Join the discussion on Spreaker';
       discussionLink.target = '_blank';
       discussionLink.rel = 'noopener noreferrer';
