@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Analytics preferences · Abyss Historia</title>
+<style>
+body{background:#0b111c;color:#f6f2e9;font:1.08rem/1.6 system-ui;margin:10vh auto;max-width:35rem;padding:1.5rem}
+a,strong{color:#eac48d}h1{line-height:1.15}button{font:inherit;font-weight:600;background:#eac48d;color:#101827;padding:.6em 1em;border:0;border-radius:.4em;cursor:pointer}
+</style>
+</head>
+<body><main>
+<a href="/">← Abyss Historia</a>
+<h1>Analytics preferences</h1>
+<p>When enabled, Umami helps us understand where readers come from, which stories they visit, when the last paragraph comes into view and which platform links they click.</p>
+<p>Your preference applies to this browser on this device. Clearing site data resets it. Reload other open story tabs after changing this setting.</p>
+<p><strong id="status" role="status"></strong></p>
+<button type="button" disabled>Exclude this browser</button>
+<noscript>Analytics are off while JavaScript is disabled.</noscript>
+<script>
+const statusText = document.querySelector('#status');
+const button = document.querySelector('button');
+function refresh(change = false) {
+  try {
+    const key = 'umami.disabled';
+    if (change) {
+      if (localStorage.getItem(key)) localStorage.removeItem(key);
+      else localStorage.setItem(key, '1');
+    }
+    const off = !!localStorage.getItem(key);
+    statusText.textContent = off ? 'This browser is excluded.' : 'No exclusion saved for this browser.';
+    button.textContent = off ? 'Remove exclusion' : 'Exclude this browser';
+    button.disabled = false;
+  } catch {
+    statusText.textContent = 'Browser storage unavailable. Analytics will stay off.';
+    button.disabled = true;
+  }
+}
+button.onclick = () => refresh(true);
+window.addEventListener('pageshow', () => refresh());
+window.addEventListener('storage', () => refresh());
+refresh();
+</script>
+</main></body></html>
