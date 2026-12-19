@@ -83,6 +83,30 @@
     link.rel = 'noopener noreferrer';
     if (existing) actions.prepend(existing);
     else actions.prepend(link);
+
+    const transcript = document.querySelector('.transcript');
+    if (transcript && !document.querySelector('.reader-discussion')) {
+      const discussion = document.createElement('aside');
+      discussion.className = 'reader-discussion';
+      discussion.setAttribute('aria-labelledby', 'discussion-title');
+
+      const discussionTitle = document.createElement('h2');
+      discussionTitle.id = 'discussion-title';
+      discussionTitle.textContent = 'Continue the discussion';
+
+      const discussionText = document.createElement('p');
+      discussionText.textContent = 'Share your thoughts about this story with other Abyss Historia listeners.';
+
+      const discussionLink = document.createElement('a');
+      discussionLink.className = 'button discussion-link';
+      discussionLink.href = url.href;
+      discussionLink.textContent = 'Join the discussion on Spreaker';
+      discussionLink.target = '_blank';
+      discussionLink.rel = 'noopener noreferrer';
+
+      discussion.append(discussionTitle, discussionText, discussionLink);
+      transcript.insertAdjacentElement('afterend', discussion);
+    }
   }).catch(() => { /* Keep the transcript and sharing controls available. */ });
 })();
 
