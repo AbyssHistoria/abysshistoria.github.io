@@ -21,3 +21,11 @@
 
 .reader-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 .reader-actions .button{min-height:44px}
+
+.reader-discussion{margin:64px 0 36px;padding:28px;border:1px solid #6f5c3a;border-radius:6px;background:radial-gradient(ellipse at 50% 0%,#1a1711 0%,var(--surface) 72%);text-align:center}
+.reader-discussion h2{font-size:28px;margin-bottom:10px}
+.reader-discussion p{max-width:560px;margin:0 auto 20px;color:var(--muted)}
+.reader-discussion .discussion-link{background:var(--gold-light);border-color:var(--gold-light);color:#111;font-weight:600;white-space:normal}
+.reader-discussion .discussion-link:hover{background:#fff0d3;color:#111}
+.reader-light .reader-discussion{background:var(--surface)}
+@media(max-width:600px){.reader-discussion{margin-top:44px;padding:24px 18px}.reader-discussion .discussion-link{width:100%}}
