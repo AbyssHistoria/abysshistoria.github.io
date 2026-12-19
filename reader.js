@@ -42,3 +42,9 @@
     if (!existing) metadata.insertAdjacentElement('afterend', link);
   }).catch(() => { /* Keep the transcript readable if the catalog is unavailable. */ });
 })();
+
+(() => {
+  const script = document.createElement('script');
+  script.src = '/analytics.js';
+  document.head.appendChild(script);
+})();
