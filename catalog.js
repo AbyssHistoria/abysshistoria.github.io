@@ -19,6 +19,15 @@ function safeLink(value) {
     return ['https:','http:'].includes(url.protocol) ? url.href : null;
   } catch { return null; }
 }
+function setCardExpanded(card, expanded) {
+  const description = card.querySelector('.story-description');
+  const toggle = card.querySelector('.story-description-toggle');
+  if (!description || !toggle) return;
+  description.hidden = !expanded;
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = expanded ? 'Hide description' : 'Show description';
+  card.classList.toggle('is-expanded', expanded);
+}
 function makeCard(story) {
   const card = make('article','story-card');
   if (story.cover && safeLink(story.cover)) {
@@ -28,7 +37,32 @@ function makeCard(story) {
   body.append(make('div','story-meta',[story.series,story.readingTime ? 'Estimated read time: ' + story.readingTime : ''].filter(Boolean).join(' · ')));
   body.append(make('h3',null,story.title));
   if (story.published) { const date = make('p', 'story-date'); const time = make('time', null, new Date(story.published + 'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})); time.dateTime = story.published; date.append(time); if (story.explicit) date.append(make('span','explicit-label','Explicit')); body.append(date); }
-  if (story.description) body.append(make('p',null,story.description));
+  if (story.description) {
+    const description = make('div','story-description');
+    const descriptionId = 'description-' + String(story.transcript || story.title).replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase();
+    description.id = descriptionId;
+    description.hidden = true;
+    for (const paragraph of story.description.split(/\n{2,}/).filter(Boolean)) description.append(make('p',null,paragraph));
+    body.append(description);
+
+    const toggle = make('button','story-description-toggle','Show description');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls',descriptionId);
+    const toggleDescription = () => {
+      const shouldExpand = description.hidden;
+      document.querySelectorAll('.story-card.is-expanded').forEach(openCard => {
+        if (openCard !== card) setCardExpanded(openCard,false);
+      });
+      setCardExpanded(card,shouldExpand);
+    };
+    toggle.addEventListener('click',toggleDescription);
+    card.addEventListener('click',event => {
+      if (event.target.closest('a,button')) return;
+      toggleDescription();
+    });
+    body.append(toggle);
+  }
   const actions = make('div','card-actions');
   if (story.transcript && safeLink(story.transcript)) {
     const read = make('a','button','Read transcript'); read.href = safeLink(story.transcript); actions.append(read);
