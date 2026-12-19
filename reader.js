@@ -16,13 +16,55 @@
   render();
 })();
 
-/* Read the official episode URL from the centrally maintained story catalog. */
+/* Add the official episode URL and sharing controls to every story page. */
 (() => {
   const section = document.querySelector('.reader-heading');
   if (!section) return;
-  const title = section.querySelector('.reader-title')?.textContent;
+  const title = section.querySelector('.reader-title')?.textContent?.trim();
   const metadata = section.querySelector('.reader-meta');
   if (!metadata || !title) return;
+
+  const actions = document.createElement('div');
+  actions.className = 'reader-actions';
+  metadata.insertAdjacentElement('afterend', actions);
+
+  const share = document.createElement('button');
+  share.className = 'button secondary share-button';
+  share.type = 'button';
+  share.textContent = 'Share story';
+  share.setAttribute('aria-label', `Share “${title}”`);
+  actions.append(share);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch {
+      const input = document.createElement('input');
+      input.value = window.location.href;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      document.execCommand('copy');
+      input.remove();
+    }
+    share.textContent = 'Link copied';
+    window.setTimeout(() => { share.textContent = 'Share story'; }, 2200);
+  };
+
+  share.addEventListener('click', async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text: `Read “${title}” on Abyss Historia.`, url: window.location.href });
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+    await copyLink();
+  });
+
   const catalogUrl = new URL('catalog.json', document.baseURI);
   fetch(catalogUrl).then(response => {
     if (!response.ok) throw new Error('Episode catalog unavailable');
@@ -39,8 +81,9 @@
     link.textContent = 'Listen on Spreaker';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    if (!existing) metadata.insertAdjacentElement('afterend', link);
-  }).catch(() => { /* Keep the transcript readable if the catalog is unavailable. */ });
+    if (existing) actions.prepend(existing);
+    else actions.prepend(link);
+  }).catch(() => { /* Keep the transcript and sharing controls available. */ });
 })();
 
 (() => {
