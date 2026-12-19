@@ -29,3 +29,16 @@
 .reader-discussion .discussion-link:hover{background:#fff0d3;color:#111}
 .reader-light .reader-discussion{background:var(--surface)}
 @media(max-width:600px){.reader-discussion{margin-top:44px;padding:24px 18px}.reader-discussion .discussion-link{width:100%}}
+
+/* Story cards expand in place to reveal the matching Spreaker description. */
+.story-grid{align-items:start}
+.story-card{cursor:pointer}
+.story-card.is-expanded{border-color:var(--gold);box-shadow:0 0 0 1px #c8ab7933}
+.story-description{border-top:1px solid var(--line);padding-top:15px}
+.story-description p{font-size:15px;line-height:1.65}
+.story-description p+p{margin-top:12px}
+.story-description-toggle{align-self:flex-start;border:0;border-bottom:1px solid currentColor;background:transparent;color:var(--gold-light);padding:2px 0;font-size:14px;line-height:1.5}
+.story-description-toggle:hover{color:#fff}
+.card-actions{position:relative;z-index:1}
+.reader-light .story-card.is-expanded{box-shadow:0 0 0 1px #745a3233}
+.reader-light .story-description-toggle:hover{color:#3f2a0d}
