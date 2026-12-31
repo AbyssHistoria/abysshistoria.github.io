@@ -4,7 +4,7 @@
     "series": "Standalone stories",
     "duration": "50:13",
     "published": "2026-12-31",
-    "explicit": true,
+    "explicit": false,
     "cover": "assets/a-party-of-three-cover.webp",
     "transcript": "stories/they-threatened-the-galactic-alliance.html",
     "readingTime": "44 min",
